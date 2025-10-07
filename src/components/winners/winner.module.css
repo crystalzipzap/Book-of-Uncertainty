@@ -1,0 +1,10 @@
+.winners {
+  padding: 1rem 0;
+  background-color: var(--old-glory-red);
+  color: var(--basic-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
