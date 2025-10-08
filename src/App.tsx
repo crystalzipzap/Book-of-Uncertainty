@@ -4,7 +4,7 @@ import styles from "./App.module.css";
 import BarChart from "./components/bar-chart/BarChart";
 import Footer from "./components/footer/Footer";
 import biddingData from "./data/bidding.json";
-import { DATES, STATUS, UI } from "./data/constants";
+import { DATES, STATUS, STATS } from "./data/constants";
 
 const App: React.FC = () => {
   const [daysClosed, setDaysSinceClosed] = useState<number>(0);
@@ -46,8 +46,16 @@ const App: React.FC = () => {
     <main className={styles.main}>
       <Header days={daysClosed} isOpen={STATUS.OPEN} />
       <article className={styles.article}>
-        <BarChart title="Ongoing Bidding" data={activeData} />
-        <BarChart title="Eliminate Zone" data={eliminatedData} />
+        <BarChart
+          title="Ongoing Bidding"
+          data={activeData}
+          stats={{ mean: STATS.MEAN, median: STATS.MEDIAN }}
+        />
+        <BarChart
+          title="Eliminate Zone"
+          data={eliminatedData}
+          stats={{ mean: 0, median: 0 }}
+        />
       </article>
       <Footer />
     </main>

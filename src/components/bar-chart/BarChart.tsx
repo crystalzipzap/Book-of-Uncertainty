@@ -173,7 +173,7 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
                 formatter: (value: React.ReactNode) => `${value} days`,
               }}
             >
-              {chartData.map((entry, index) => (
+              {chartData.map((_entry, index) => (
                 <Cell
                   key={`cell-${index}`}
                   fill={getBarColor(index, chartData.length)}
