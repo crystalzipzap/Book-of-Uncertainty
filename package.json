@@ -13,11 +13,12 @@
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "@fortawesome/react-fontawesome": "^3.1.0",
-    "@types/plotly.js": "^3.0.6",
-    "plotly.js-dist": "^3.1.1",
+    "@types/recharts": "^1.8.29",
+    "buffer": "^6.0.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-plotly.js": "^2.6.0"
+    "recharts": "^3.2.1",
+    "vite-plugin-node-polyfills": "^0.24.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
