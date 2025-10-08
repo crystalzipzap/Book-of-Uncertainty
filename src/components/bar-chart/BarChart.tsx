@@ -36,6 +36,7 @@ type SortType = "none" | "name-asc" | "name-desc" | "days-asc" | "days-desc";
 
 const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
   const [sortType, setSortType] = useState<SortType>("none");
+
   const entriesCount = Object.keys(data).length;
   const heightPerEntry = 100;
   const minHeight = 400;
@@ -103,42 +104,40 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
   return (
     <section className={styles.chartContainer}>
       <div className={styles.headerContainer}>
-        <span className={styles.headerWrapper}>
-          <h2 className={styles.chartTitle}>{title}</h2>
-          <span className={styles.sortIcons}>
-            <FontAwesomeIcon
-              icon={faArrowUpAZ}
-              className={`${styles.sortIcon} ${
-                sortType === "name-asc" ? styles.active : ""
-              }`}
-              onClick={() => setSortType("name-asc")}
-              title="Sort by name (A to Z)"
-            />
-            <FontAwesomeIcon
-              icon={faArrowUpZA}
-              className={`${styles.sortIcon} ${
-                sortType === "name-desc" ? styles.active : ""
-              }`}
-              onClick={() => setSortType("name-desc")}
-              title="Sort by name (Z to A)"
-            />
-            <FontAwesomeIcon
-              icon={faArrowUpShortWide}
-              className={`${styles.sortIcon} ${
-                sortType === "days-asc" ? styles.active : ""
-              }`}
-              onClick={() => setSortType("days-asc")}
-              title="Sort by days (Low to High)"
-            />
-            <FontAwesomeIcon
-              icon={faArrowUpWideShort}
-              className={`${styles.sortIcon} ${
-                sortType === "days-desc" ? styles.active : ""
-              }`}
-              onClick={() => setSortType("days-desc")}
-              title="Sort by days (High to Low)"
-            />
-          </span>
+        <h2 className={styles.chartTitle}>{title}</h2>
+        <span className={styles.sortIcons}>
+          <FontAwesomeIcon
+            icon={faArrowUpAZ}
+            className={`${styles.sortIcon} ${
+              sortType === "name-asc" ? styles.active : ""
+            }`}
+            onClick={() => setSortType("name-asc")}
+            title="Sort by name (A to Z)"
+          />
+          <FontAwesomeIcon
+            icon={faArrowUpZA}
+            className={`${styles.sortIcon} ${
+              sortType === "name-desc" ? styles.active : ""
+            }`}
+            onClick={() => setSortType("name-desc")}
+            title="Sort by name (Z to A)"
+          />
+          <FontAwesomeIcon
+            icon={faArrowUpShortWide}
+            className={`${styles.sortIcon} ${
+              sortType === "days-asc" ? styles.active : ""
+            }`}
+            onClick={() => setSortType("days-asc")}
+            title="Sort by days (Low to High)"
+          />
+          <FontAwesomeIcon
+            icon={faArrowUpWideShort}
+            className={`${styles.sortIcon} ${
+              sortType === "days-desc" ? styles.active : ""
+            }`}
+            onClick={() => setSortType("days-desc")}
+            title="Sort by days (High to Low)"
+          />
         </span>
       </div>
       <div style={{ width: "100%", height: dynamicHeight }}>
@@ -146,7 +145,12 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
           <RechartsBarChart
             data={chartData}
             layout="vertical"
-            margin={{ left: 150, right: 30, top: 30, bottom: 30 }}
+            margin={{
+              left: window.innerWidth < 1024 ? -85 : 10,
+              right: window.innerWidth < 1024 ? 50 : 10,
+              top: 30,
+              bottom: 20,
+            }}
           >
             <XAxis
               type="number"
@@ -158,7 +162,7 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
             <YAxis
               type="category"
               dataKey="name"
-              tick={{ fontSize: 14 }}
+              tick={{ fontSize: window.innerWidth < 768 ? 12 : 14 }}
               width={140}
             />
             <Tooltip content={<CustomTooltip />} />

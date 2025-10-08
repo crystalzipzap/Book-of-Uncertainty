@@ -4,14 +4,17 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  min-width: 375px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-  max-width: 90rem;
-  padding: 0 1rem;
+  padding: 1rem;
 }
 
 .article {
   flex: 1;
-  width: 100%;
+  width: 90%;
+  max-width: 1200px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -19,12 +22,13 @@
   padding: 2rem 0;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
   .main {
-    padding: 0 0.5rem;
+    padding: 0.5rem;
   }
 
   .article {
+    width: 95%;
     padding: 1rem 0;
   }
 }
