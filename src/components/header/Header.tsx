@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import styles from "./Header.module.css";
+import styles from "./header.module.css";
 import { faHeartCrack } from "@fortawesome/free-solid-svg-icons";
 
 /*
