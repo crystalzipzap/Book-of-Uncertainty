@@ -1,0 +1,59 @@
+/* barChart.module.css */
+.chartContainer {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem; /* Consolidated padding */
+  margin: 2.25rem;
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.plotWrapper {
+  width: 100%;
+  position: relative;
+}
+
+.chartTitle {
+  color: #333;
+  font-family: "Old Standard TT", serif;
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.sortIcons {
+  display: flex;
+  gap: 0.938rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.sortIcon {
+  cursor: pointer;
+  color: #666;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #333;
+    transform: scale(1.1);
+  }
+
+  &.active {
+    color: #007bff;
+  }
+}
