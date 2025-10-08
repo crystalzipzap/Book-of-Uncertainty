@@ -1,22 +1,36 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./Header.module.css";
+import { faHeartCrack } from "@fortawesome/free-solid-svg-icons";
 
-const Header: React.FC = () => {
-  return (
-    <header className={styles.header}>
-      <h1>Your Website</h1>
-      <nav className={styles.nav}>
+/*
+TODO: complete the section nav bar
+<nav className={styles.nav}>
         <ul>
+          {isOpen ? (
+            <li>
+              <a href="#winner">Winners</a>
+            </li>
+          ) : null}
           <li>
-            <a href="#section1">Winners</a>
+            <a href="#active">Ongoing Participants</a>
           </li>
           <li>
-            <a href="#section2">Ongoing Participants</a>
-          </li>
-          <li>
-            <a href="#section3">Eliminate Zone</a>
+            <a href="#Eliminate">Eliminate Zone</a>
           </li>
         </ul>
       </nav>
+*/
+
+const Header: React.FC<{ days: number; isOpen: boolean }> = ({
+  days,
+  //isOpen,
+}) => {
+  return (
+    <header className={styles.header}>
+      <h1>It's been down for</h1>
+      <h1 className={styles.daysCount}>{days}</h1>
+      <h1>days...</h1>
+      <FontAwesomeIcon icon={faHeartCrack} />
     </header>
   );
 };
