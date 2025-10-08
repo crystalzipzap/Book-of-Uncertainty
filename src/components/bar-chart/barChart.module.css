@@ -1,59 +1,78 @@
-/* barChart.module.css */
-.chartContainer {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.25rem; /* Consolidated padding */
-  margin: 2.25rem;
-}
-
 .headerContainer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem 0.5rem 0 0;
   margin-bottom: 1.25rem;
 }
 
-.plotWrapper {
-  width: 100%;
-  position: relative;
+.headerWrapper {
+  width: calc(100% - 11.25rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.875rem;
+  margin-left: 9.375rem;
 }
 
 .chartTitle {
-  color: #333;
-  font-family: "Old Standard TT", serif;
-  font-weight: 700;
-  text-align: center;
-  font-size: 1.5rem;
   margin: 0;
+  font-size: 1.5rem;
+  color: black;
+  font-weight: 600;
 }
 
 .sortIcons {
   display: flex;
-  gap: 0.938rem;
+  gap: 1rem;
   align-items: center;
-  justify-content: center;
 }
 
 .sortIcon {
   cursor: pointer;
-  color: #666;
   font-size: 1.2rem;
-  transition: all 0.2s ease;
+  color: #666;
+  transition: all 0.2s ease-in-out;
+}
 
-  &:hover {
-    color: #333;
-    transform: scale(1.1);
-  }
+.sortIcon:hover {
+  color: #333;
+  transform: scale(1.1);
+}
 
-  &.active {
-    color: #007bff;
-  }
+.sortIcon.active {
+  color: var(--old-glory-red);
+  transform: scale(1.1);
+}
+
+/* Optional: Add a tooltip on hover */
+.sortIcon[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transform: translateY(1.5rem);
+}
+
+.customTooltip {
+  display: none;
+}
+
+.chartContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[class*="_headerContainer"] {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none; /* Standard */
 }
