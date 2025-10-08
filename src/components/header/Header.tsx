@@ -30,7 +30,7 @@ const Header: React.FC<{ days: number; isOpen: boolean }> = ({
       <h1>It's been down for</h1>
       <h1 className={styles.daysCount}>{days}</h1>
       <h1>days...</h1>
-      <FontAwesomeIcon icon={faHeartCrack} />
+      <FontAwesomeIcon icon={faHeartCrack} className={styles.heartIcon} />
     </header>
   );
 };
