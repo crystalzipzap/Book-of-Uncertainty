@@ -1,6 +1,8 @@
 # Book of Uncertainty
 
-A React application that tracks and visualizes bidding data with a countdown system. The application updates daily at midnight local time to show the current status of bids.
+A React application that tracks and visualizes bidding data with a subtle countdown system. The application updates daily at midnight local time to show the current status of bids.
+
+This project is inspired by a friend who is always full of life. She gathered all the bids and tracked them on her white board diligently. Thanks **HP** for all your effort - you motivated me greatly to get it all done.🥹
 
 ## Tech Stack
 
@@ -24,8 +26,6 @@ Before you begin, ensure you have installed:
 git clone [your-repository-url]
 cd book-of-uncertainty
 ```
-
-````
 
 2. Install dependencies:
 
@@ -71,7 +71,8 @@ src/
 - Daily updates at midnight local time
 - Visualization of active and eliminated bids
 - Automatic calculation of days since closure
-- Responsive design with CSS modules
+- "Responsive" design with CSS modules
+- ~~no there will not be any horizontal scrolling~~
 
 ## Data Structure
 
@@ -79,7 +80,7 @@ The bidding data is stored in `src/data/bidding.json` with the following format:
 
 ```json
 {
-  "[bidder_name]": number_of_days
+  "[bidder_initial]": number_of_days
 }
 ```
 
@@ -140,4 +141,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-````
+
+```
+
+```
