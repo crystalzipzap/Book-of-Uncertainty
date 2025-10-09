@@ -29,6 +29,7 @@ interface BarChartProps {
   stats: {
     mean: number;
     median: number;
+    xaxisStart: number;
   };
 }
 
@@ -154,7 +155,10 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
           >
             <XAxis
               type="number"
-              domain={[0, Math.max(...Object.values(data)) + 5]}
+              domain={[
+                stats.xaxisStart,
+                Math.ceil(Math.max(...Object.values(data)) / 10) * 10,
+              ]}
               tick={{ fontSize: 12 }}
               orientation="bottom"
               axisLine={{ strokeWidth: 1 }}
@@ -184,7 +188,7 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
                 />
               ))}
             </Bar>
-            {stats?.mean !== 0 && (
+            {stats?.mean !== 0 && stats.xaxisStart < stats?.mean && (
               <ReferenceLine
                 x={stats.mean}
                 stroke="#b31942"
@@ -198,7 +202,7 @@ const BarChart: React.FC<BarChartProps> = ({ title, data, stats }) => {
                 }}
               />
             )}
-            {stats?.median !== 0 && (
+            {stats?.median !== 0 && stats.xaxisStart < stats?.median && (
               <ReferenceLine
                 x={stats.median}
                 stroke="#b31942"

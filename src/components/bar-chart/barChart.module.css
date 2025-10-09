@@ -38,7 +38,6 @@
   transform: scale(1.1);
 }
 
-/* Optional: Add a tooltip on hover */
 .sortIcon[title]:hover::after {
   content: attr(title);
   position: absolute;
