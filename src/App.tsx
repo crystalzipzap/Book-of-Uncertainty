@@ -49,12 +49,16 @@ const App: React.FC = () => {
         <BarChart
           title="Ongoing Bidding"
           data={activeData}
-          stats={{ mean: STATS.MEAN, median: STATS.MEDIAN }}
+          stats={{
+            mean: STATS.MEAN,
+            median: STATS.MEDIAN,
+            xaxisStart: daysClosed,
+          }}
         />
         <BarChart
           title="Eliminate Zone"
           data={eliminatedData}
-          stats={{ mean: 0, median: 0 }}
+          stats={{ mean: 0, median: 0, xaxisStart: 0 }}
         />
       </article>
       <Footer />
